@@ -34,7 +34,7 @@
 	.browser__canvas {
 		min-height: 40vh;
 		display: flex;
-		padding-left: @margin-default * 2;
+		padding: @margin-default * 2;
 		align-items: center;
 	}
 
@@ -51,7 +51,7 @@
 	label {
 		display: block;
 		margin-bottom: @margin-half;
-		color: @grey;
+		color: @grey-really;
 	}
 
 	input[type=text], input[type=password] {
@@ -69,6 +69,11 @@
 
 	h1 {
 		color: @blue;
+	}
+
+	.form__error {
+		color: @red;
+		margin: @margin-half 0 0;
 	}
 
 	.form__user {

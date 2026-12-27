@@ -1,7 +1,9 @@
-const express = require('express')
+import { fileURLToPath } from 'node:url'
+import express from 'express'
 
 const app = express()
 const port = process.env.PORT || 3025
+const indexHtml = fileURLToPath(new URL('static/index.html', import.meta.url))
 
 app.set('etag', false)
 app.use((req, res, next) => { res.removeHeader('X-Powered-By'); next() })
@@ -10,10 +12,10 @@ app.use((req, res, next) => { res.removeHeader('X-Powered-By'); next() })
 app.set('view engine', 'html');
 
 // Serve static assets on root path
-app.use('/', express.static('static', { etag: false }))
+app.use('/', express.static(fileURLToPath(new URL('static', import.meta.url)), { etag: false }))
 
 // All routes render index.html because of our SPA
-app.get('*', (req, res, next) => res.sendFile(`${__dirname}/src/templates/index.html`))
+app.get('*', (req, res, next) => res.sendFile(indexHtml))
 
 // Errors
 app.use((err, req, res, next) => {

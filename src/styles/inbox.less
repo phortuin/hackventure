@@ -1,0 +1,109 @@
+.inbox-scene {
+	width: 44rem;
+	max-width: 100%;
+
+	.browser {
+		width: 100%;
+	}
+
+	.browser__canvas {
+		align-items: flex-start;
+		padding: @margin-default * 1.5;
+	}
+
+	// Always takes up space, so the browser doesn't jump when it appears
+	[role=status] {
+		min-height: 4rem;
+		padding-top: @margin-default;
+		text-align: right;
+	}
+}
+
+.notification {
+	display: inline-block;
+	padding: @margin-half @margin-default;
+	background: @white;
+	border-radius: @border-radius-wide;
+	box-shadow: @box-shadow;
+	color: @black;
+}
+
+.inbox {
+	width: 100%;
+	min-width: 0;
+
+	li {
+		margin: 0;
+		border-top: 1px solid @grey-light;
+	}
+
+	.inbox__row, .inbox__back {
+		margin: 0;
+		background: none;
+		box-shadow: none;
+		color: @black;
+		text-transform: none;
+		text-align: left;
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: 2px solid @blue;
+		}
+	}
+
+	.inbox__row {
+		display: flex;
+		gap: @margin-default;
+		width: 100%;
+		padding: @margin-half 0;
+
+		&:hover {
+			background: @white-almost;
+		}
+	}
+
+	.inbox__row--unread {
+		font-weight: bold;
+	}
+
+	.inbox__from {
+		flex: 0 0 11rem;
+	}
+
+	.inbox__subject {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.inbox__sent {
+		flex: none;
+		color: @grey-really;
+	}
+
+	.inbox__back {
+		padding: 0;
+		margin-bottom: @margin-default;
+		color: @blue;
+	}
+
+	.inbox__meta {
+		color: @grey-really;
+		font-size: 14/16em;
+	}
+}
+
+@media @s-only {
+	.inbox .inbox__row {
+		flex-wrap: wrap;
+		gap: 0 @margin-default;
+	}
+
+	.inbox .inbox__from {
+		flex: 1;
+	}
+
+	.inbox .inbox__subject {
+		order: 1;
+		flex-basis: 100%;
+	}
+}

@@ -1,5 +1,6 @@
-import { h, render } from 'preact'
+import { render } from 'preact'
 import App from './components/app'
+import './index.less'
 
 render((
 		<App />

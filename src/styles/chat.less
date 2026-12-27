@@ -2,6 +2,41 @@
 	background: @grey-light;
 	outline: 1000em solid @grey-light;
 
+	.chat__canvas {
+		display: flow-root;
+		margin: 0;
+		padding: 0;
+	}
+
+	.chat__choices {
+		margin-top: @margin-default;
+		text-align: right;
+
+		button {
+			display: block;
+			margin: @margin-half 0 0 auto;
+			max-width: 70%;
+			background: @white;
+			border: 2px solid @blue;
+			border-radius: 0.75em;
+			color: @blue;
+			font-size: @font-size-normal;
+			text-align: left;
+			text-transform: none;
+			cursor: pointer;
+
+			&:hover, &:focus-visible {
+				background: @blue;
+				color: @white;
+			}
+		}
+	}
+
+	.chat__end {
+		margin-top: @margin-default * 2;
+		text-align: center;
+	}
+
 	.balloon {
 		display: block;
 		clear: both;

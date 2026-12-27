@@ -1,4 +1,3 @@
-import { h } from 'preact'
 import Mail from './mail'
 import Browser from './browser'
 

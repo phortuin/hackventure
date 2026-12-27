@@ -1,5 +1,3 @@
-import { h } from 'preact'
-
 export default function Mail(props) {
 	return (
 		<section class="mail">
