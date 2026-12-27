@@ -6,6 +6,9 @@ import BrowserTwo from './browser-2'
 import ChatOne from './chat-1'
 import Terminal from './terminal'
 import { getGame, saveGame } from '../game'
+import hashHistory from '../hash-history'
+
+const history = import.meta.env.MODE === 'preview' ? hashHistory : undefined
 
 // Remember the last scene, so the start screen can offer to continue there
 function rememberScene({ url }) {
@@ -16,7 +19,7 @@ function rememberScene({ url }) {
 
 export default function App() {
 	return (
-		<Router onChange={ rememberScene }>
+		<Router history={ history } onChange={ rememberScene }>
 			<Start exact path="/" />
 			<MailOne exact path="/mail-1" />
 			<BrowserOne exact path="/browser-1" />
