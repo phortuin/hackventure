@@ -1,14 +1,15 @@
 import { Component } from 'preact'
+import readingTime from '../reading-time'
 
 // Plays `chats`, lets the player pick one of `answers`, then plays the replies.
-// The children show up when the conversation is over.
+// The children, called with the answer, show up when the conversation is over.
 // With an `answer` from an earlier visit, the whole conversation is there at once.
 export default class Chat extends Component {
 	constructor(props) {
 		super(props)
 		const { chats, answer } = props
 		this.state = answer
-			? { chatsActive: [...chats, ...answerChats(answer)], phase: 'done' }
+			? { chatsActive: [...chats, ...answerChats(answer)], phase: 'done', answer }
 			: { chatsActive: [], phase: 'opening' }
 	}
 	componentDidMount() {
@@ -30,14 +31,14 @@ export default class Chat extends Component {
 			} else {
 				this.setState({ phase: nextPhase })
 			}
-		}, readingTime(chat) + 1000)
+		}, readingTime(chat.message) + 1000)
 	}
 	choose(answer) {
 		this.props.onAnswer(answer)
-		this.setState({ phase: 'replying' })
+		this.setState({ phase: 'replying', answer })
 		this.play(answerChats(answer), 'done')
 	}
-	render({ day, answers, children }, { chatsActive, phase }) {
+	render({ day, answers, children }, { chatsActive, phase, answer }) {
 		// @todo bundle chats on theirs/mine
 		// which makes CSS more readable & possible to show proper bubble
 		return (
@@ -50,12 +51,12 @@ export default class Chat extends Component {
 				</ol>
 				{ phase === 'choosing' && (
 					<div class="chat__choices">
-						{ answers.map(answer => (
-							<button onClick={ () => this.choose(answer) }>{ answer.message }</button>
+						{ answers.map(option => (
+							<button onClick={ () => this.choose(option) }>{ option.message }</button>
 						)) }
 					</div>
 				) }
-				{ phase === 'done' && <div class="chat__end">{ children }</div> }
+				{ phase === 'done' && <div class="chat__end">{ children(answer) }</div> }
 				<div ref={ el => { this.end = el } } />
 			</section>
 		)
@@ -64,11 +65,6 @@ export default class Chat extends Component {
 
 function answerChats(answer) {
 	return [{ message: answer.message, mine: true }, ...answer.replies]
-}
-
-function readingTime(chat) {
-	const wordsPerSecond = 3.33 // 200wpm is reading average / 60
-	return Math.max(chat.message.split(' ').length / wordsPerSecond * 1000, 1000)
 }
 
 function ChatMessage(props) {

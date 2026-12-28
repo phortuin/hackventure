@@ -10,6 +10,8 @@ const newGame = {
 	savedLogin: false, // pw.txt is on the Mashbook
 	trustedServer: false, // Dicky's server is in trusted_hosts
 	filesRead: [], // names of the files shown with `cat`
+	copied: [], // names of the files copied from Dicky's server
+	deleted: [], // names of the files removed from the Mashbook
 	cleanup: null, // Dicky's script: 'run', or 'skipped' when leaving without running it
 }
 
@@ -38,6 +40,15 @@ export function saveGame(changes) {
 		// No storage available: the game still works until the page is closed
 	}
 	return game
+}
+
+export function saveAnswer(id, answer) {
+	return saveGame({ answers: { ...game.answers, [id]: answer } })
+}
+
+// Content can have a `when` that decides if it's there, based on the game so far
+export function allowed({ when }) {
+	return !when || Boolean(when(game))
 }
 
 export function resetGame() {

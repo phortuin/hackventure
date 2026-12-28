@@ -4,6 +4,8 @@ import MailOne from './mail-1'
 import BrowserOne from './browser-1'
 import InboxScene from './inbox-scene'
 import ChatScene from './chat-scene'
+import PhoneScene from './phone-scene'
+import MailTwo from './mail-2'
 import Terminal from './terminal'
 import inboxOne from '../content/inbox-1'
 import inboxTwo from '../content/inbox-2'
@@ -12,6 +14,9 @@ import chatTwo from '../content/chat-2'
 import chatThree from '../content/chat-3'
 import chatFour from '../content/chat-4'
 import chatFive from '../content/chat-5'
+import chatSix from '../content/chat-6'
+import phoneOne from '../content/phone-1'
+import phoneTwo from '../content/phone-2'
 import { getGame, saveGame } from '../game'
 import hashHistory from '../hash-history'
 
@@ -37,6 +42,10 @@ export default function App() {
 			<InboxScene exact path="/browser-3" content={ inboxTwo } />
 			<ChatScene exact path="/chat-4" content={ chatFour } />
 			<ChatScene exact path="/chat-5" content={ chatFive } />
+			<PhoneScene exact path="/phone-1" content={ phoneOne } />
+			<ChatScene exact path="/chat-6" content={ chatSix } />
+			<PhoneScene exact path="/phone-2" content={ phoneTwo } />
+			<MailTwo exact path="/mail-2" />
 			<Terminal exact path="/terminal" />
 		</Router>
 	)

@@ -64,14 +64,15 @@ export default {
 		{
 			id: 'confronted',
 			when: game => game.filesRead.includes('list.txt'),
-			message: 'I saw the list. I’m number one. That was you?',
+			message: 'There’s a list on your server. Who’s D.?',
 			replies: [
 				{ message: 'I said ignore the other files', mine: false },
-				{ message: 'it was going to be someone, Derp', mine: false },
-				{ message: 'think about who’s been in her mail all week before you tell anyone', mine: false },
+				{ message: 'it’s for my birthday. D. is me, obviously', mine: false },
+				{ message: 'you’re on the list too, don’t worry :)', mine: false },
 				...cliffhanger,
 			],
 		},
 	],
 	end: 'End of act two',
+	next: { href: '/phone-1', text: 'Continue to act three' },
 }

@@ -1,6 +1,8 @@
 import { Component } from 'preact'
 import Notification from './notification'
 import mash from '../mash'
+import { isActThree } from '../content/files'
+import { getEnding } from '../content/endings'
 import { getGame } from '../game'
 
 export default class Terminal extends Component {
@@ -31,7 +33,7 @@ export default class Terminal extends Component {
 	render(props, { content, session }) {
 		return (
 			<form class="terminal" onSubmit={ this.handleFormSubmit.bind(this) } onClick={ this.handleFormClick.bind(this) }>
-				<p>Last login: Tue Jan 30 21:19 on ttys003</p>
+				<p>Last login: { isActThree(getGame()) ? 'Wed Jan 31 03:12 on ttys004' : 'Tue Jan 30 21:19 on ttys003' }</p>
 				<p>Type <strong>help</strong> for a list of commands</p>
 				<p>&nbsp;</p>
 				<div role="log">
@@ -69,7 +71,17 @@ function getPath({ server }) {
 
 // Dicky's next message if the job is done, otherwise a way back to the instructions
 function message() {
-	const { answers, savedLogin, cleanup } = getGame()
+	const { answers, savedLogin, cleanup, filesRead } = getGame()
+	if (getEnding(getGame())) {
+		return <a href="/mail-2">You have new mail</a>
+	}
+	if (isActThree(getGame())) {
+		const showDicky = filesRead.includes('derp_plan.txt') && !answers['chat-6']
+		return [
+			showDicky && <p><Notification href="/chat-6" /></p>,
+			<p><a href="/phone-2">Call Darlene back</a></p>
+		]
+	}
 	if (answers['chat-4']) {
 		return cleanup ? <Notification href="/chat-5" /> : <BackToChat href="/chat-4" />
 	}
