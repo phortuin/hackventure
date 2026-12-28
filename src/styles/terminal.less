@@ -4,8 +4,20 @@
 	color: @white;
 	font-family: @font-monospace;
 	width: @width-default;
+	max-width: 100%;
+
+	.terminal__message {
+		margin-top: @margin-default * 2;
+		font-family: @font;
+
+		a:not(.notification) {
+			.underline(@white);
+		}
+	}
 
 	input[type=text] {
+		flex: 1;
+		min-width: 0;
 		color: @white;
 		background: none;
 		border: 0;
@@ -26,10 +38,13 @@
 
 	p {
 		margin: 0;
-		word-break: break-all;
+		overflow-wrap: anywhere;
 	}
 
 	.terminal__command {
+		display: flex;
+		gap: 0.5em;
+
 		span {
 			color: @pink;
 		}

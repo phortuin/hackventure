@@ -37,11 +37,12 @@ export default class Chat extends Component {
 		this.setState({ phase: 'replying' })
 		this.play(answerChats(answer), 'done')
 	}
-	render({ answers, children }, { chatsActive, phase }) {
+	render({ day, answers, children }, { chatsActive, phase }) {
 		// @todo bundle chats on theirs/mine
 		// which makes CSS more readable & possible to show proper bubble
 		return (
 			<section class="chat">
+				<p class="chat__day">{ day }</p>
 				<ol class="chat__canvas" role="log">
 					{ chatsActive.map(chat => (
 						<ChatMessage chat={ chat } />

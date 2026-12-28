@@ -1,74 +1,83 @@
 import { Component } from 'preact'
-import allFiles from '../content/files'
-
-const currentAct = 1 // @todo move to the game state when there is an act 2
-const files = allFiles.filter(({ act }) => act <= currentAct)
+import Notification from './notification'
+import mash from '../mash'
+import { getGame } from '../game'
 
 export default class Terminal extends Component {
 	constructor(props) {
 		super(props)
 		this.state = {
-			content: []
+			content: [],
+			session: {}
 		}
+	}
+	componentDidUpdate() {
+		this.end.scrollIntoView({ block: 'nearest' })
 	}
 	handleFormSubmit(event) {
 		event.preventDefault()
-		const newContent = this.state.content
 		const input = this.texty.value
-		const [word, arg] = input.trim().split(/\s+/)
-		let output = []
-		if (word) {
-			output = [`-mash: ${word}: command not found`]
-		}
-		if (word === 'help') {
-			output = [
-			    'Mash v0.9.9r392',
-			    'Some useful mash commands are:',
-			    '',
-				'  ls          list files',
-				'  help        show this help text',
-				'  cat [file]  show text file contents'
-			]
-		}
-		const file = files.find(({ name }) => name === arg)
-		if (word === 'ls') {
-			output = [files.map(({ name }) => name).join('     ')]
-			if (arg) {
-				output = [file ? file.name : `-ls: ${arg}: No such file or directory`]
-			}
-		}
-		if (word === 'cat') {
-			if (!arg) {
-				output = ['Usage: cat [file name]']
-			} else if (!file) {
-				output = [`-cat: ${arg}: No such file or directory`]
-			} else {
-				output = [file.text || `-cat: ${arg}: can’t parse binary file`]
-			}
-		}
-		newContent.push({ input, output: output.join('\n') })
-		this.setState({ content: newContent })
+		const path = getPath(this.state.session)
+		const { output, session } = mash(input, this.state.session)
+		this.setState(({ content }) => ({ content: [...content, { path, input, output }], session }))
 		this.texty.value = ''
 	}
 	handleFormClick(event) {
-		this.texty.focus();
+		// Don't get in the way of links and of selecting text
+		if (!event.target.closest('a') && !String(getSelection())) {
+			this.texty.focus()
+		}
 	}
-	render(props, { content }) {
+	render(props, { content, session }) {
 		return (
 			<form class="terminal" onSubmit={ this.handleFormSubmit.bind(this) } onClick={ this.handleFormClick.bind(this) }>
 				<p>Last login: Tue Jan 30 21:19 on ttys003</p>
 				<p>Type <strong>help</strong> for a list of commands</p>
 				<p>&nbsp;</p>
-				{ content.map(item => (
-					<pre>
-						<p class="terminal__path">/Users/derp</p>
-						<p class="terminal__command"><span>❯</span> { item.input }</p>
-						<p class="terminal__output">{ item.output }</p>
-					</pre>
-				))}
-				<p class="terminal__path">/Users/derp</p>
-				<p class="terminal__command"><span>❯</span> <input autofocus type="text" ref={ el => this.texty = el } /></p>
+				<div role="log">
+					{ content.map(item => (
+						<pre>
+							<p class="terminal__path">{ item.path }</p>
+							<p class="terminal__command"><span>❯</span> { item.input }</p>
+							<p class="terminal__output">{ item.output }</p>
+						</pre>
+					)) }
+				</div>
+				<p class="terminal__path">{ getPath(session) }</p>
+				<p class="terminal__command">
+					<span>❯</span>
+					<input
+						autofocus
+						type="text"
+						aria-label="Command"
+						autocapitalize="none"
+						autocomplete="off"
+						autocorrect="off"
+						spellcheck={ false }
+						ref={ el => { this.texty = el } } />
+				</p>
+				<div class="terminal__message" role="status">{ message() }</div>
+				<div ref={ el => { this.end = el } } />
 			</form>
 		)
 	}
+}
+
+function getPath({ server }) {
+	return server ? '/home/dicky' : '/Users/derp'
+}
+
+// Dicky's next message if the job is done, otherwise a way back to the instructions
+function message() {
+	const { answers, savedLogin, cleanup } = getGame()
+	if (answers['chat-4']) {
+		return cleanup ? <Notification href="/chat-5" /> : <BackToChat href="/chat-4" />
+	}
+	if (answers['chat-2']) {
+		return savedLogin ? <Notification href="/chat-3" /> : <BackToChat href="/chat-2" />
+	}
+}
+
+function BackToChat({ href }) {
+	return <a href={ href }>← Back to Dicky’s chat</a>
 }

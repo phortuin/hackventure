@@ -6,14 +6,21 @@ const newGame = {
 	signedIn: false, // into Darlene's Geemail
 	opened: [], // ids of the mails read in Darlene's inbox
 	verified: false, // confirmed the Ample Cloud reset for Dicky
-	answer: null, // what Derp told Dicky about the inbox
+	answers: {}, // what Derp told Dicky, as the answer id per chat id
+	savedLogin: false, // pw.txt is on the Mashbook
+	trustedServer: false, // Dicky's server is in trusted_hosts
+	filesRead: [], // names of the files shown with `cat`
+	cleanup: null, // Dicky's script: 'run', or 'skipped' when leaving without running it
 }
 
 let game = load()
 
 function load() {
 	try {
-		return { ...newGame, ...JSON.parse(localStorage.getItem(KEY)) }
+		const { answer, ...saved } = JSON.parse(localStorage.getItem(KEY)) || {}
+		// Games saved before act two only had one answer
+		const answers = answer ? { 'chat-1': answer } : {}
+		return { ...newGame, answers, ...saved }
 	} catch (err) {
 		return { ...newGame }
 	}

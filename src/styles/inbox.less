@@ -12,7 +12,12 @@
 	}
 
 	// Always takes up space, so the browser doesn't jump when it appears
+	// and stays in sight below a long inbox
 	[role=status] {
+		position: sticky;
+		bottom: 0;
+		padding-bottom: @margin-half;
+		pointer-events: none;
 		min-height: 4rem;
 		padding-top: @margin-default;
 		text-align: right;
@@ -20,6 +25,7 @@
 }
 
 .notification {
+	pointer-events: auto;
 	display: inline-block;
 	padding: @margin-half @margin-default;
 	background: @white;

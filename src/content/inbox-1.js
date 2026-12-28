@@ -1,6 +1,6 @@
 // Darlene's inbox, newest first.
 // `action: 'verify'` puts the button in the mail that Dicky is after.
-export default [
+const mails = [
 	{
 		id: 'reset',
 		from: 'Ample Cloud',
@@ -106,3 +106,13 @@ export default [
 		],
 	},
 ]
+
+export default {
+	id: 'browser-2',
+	when: game => game.signedIn,
+	otherwise: '/browser-1',
+	mails,
+	// When this is true, Dicky's next message comes in
+	isDone: game => game.verified,
+	next: '/chat-1',
+}

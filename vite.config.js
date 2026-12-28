@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite'
 
-const description = 'A short story game played through a fake computer. Read a mail, sign in to a made-up inbox, look around and choose what to say in a chat. Hyperlink adventure, interactive fiction, act one.'
+const description = 'A short story game played through a fake computer. Read a mail, sign in to a made-up inbox, look around and choose what to say in a chat. Hyperlink adventure, interactive fiction, the first two acts.'
 
 // Puts the script and styles inside index.html, so the game is a single file
 const singleFile = {

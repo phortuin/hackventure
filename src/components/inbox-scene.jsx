@@ -1,30 +1,35 @@
 import { Component } from 'preact'
 import Browser from './browser'
 import Redirect from './redirect'
-import mails from '../content/inbox-1'
+import Notification from './notification'
 import { getGame, saveGame } from '../game'
 
-export default class BrowserTwo extends Component {
+// Shows one of the inboxes in src/content
+export default function InboxScene({ content }) {
+	if (!content.when(getGame())) {
+		return <Redirect key={ content.otherwise } to={ content.otherwise } />
+	}
+	return <Inbox key={ content.id } content={ content } />
+}
+
+class Inbox extends Component {
 	constructor(props) {
 		super(props)
-		const { opened, verified } = getGame()
-		this.state = { current: null, opened, verified }
+		this.state = { current: null }
 	}
 	openMail(mail) {
 		const { opened } = getGame()
 		if (!opened.includes(mail.id)) {
 			saveGame({ opened: [...opened, mail.id] })
 		}
-		this.setState({ current: mail, opened: getGame().opened })
+		this.setState({ current: mail })
 	}
 	verify() {
 		saveGame({ verified: true })
-		this.setState({ verified: true })
+		this.forceUpdate()
 	}
-	render(props, { current, opened, verified }) {
-		if (!getGame().signedIn) {
-			return <Redirect to="/browser-1" />
-		}
+	render({ content }, { current }) {
+		const { opened, verified } = getGame()
 		return (
 			<div class="inbox-scene">
 				<Browser title="Geemail – darlene.b@geemail.com">
@@ -34,11 +39,11 @@ export default class BrowserTwo extends Component {
 							verified={ verified }
 							onVerify={ () => this.verify() }
 							onBack={ () => this.setState({ current: null }) } />
-						: <InboxList mails={ mails } opened={ opened } onOpen={ mail => this.openMail(mail) } />
+						: <InboxList mails={ content.mails } opened={ opened } onOpen={ mail => this.openMail(mail) } />
 					}
 				</Browser>
 				<div role="status">
-					{ verified && <a class="notification" href="/chat-1"><strong>Dicky</strong> sent you a message</a> }
+					{ content.isDone(getGame()) && <Notification href={ content.next } /> }
 				</div>
 			</div>
 		)
